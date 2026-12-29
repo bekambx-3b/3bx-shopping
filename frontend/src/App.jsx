@@ -1,8 +1,11 @@
 import { useState } from "react"
+import NavBar from "./sections/NavBar"
 function App(){
-  const name="Bekam Bayizar"
   return(
-    <div className="text-center text-slate-200 font-serif ">{name}</div>
+<div className='text-center top-0 p-0 m-0'>
+<NavBar/>
+
+</div>
   )
 }
 export default App
