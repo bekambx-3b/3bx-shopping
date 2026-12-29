@@ -1,11 +1,14 @@
 import { useState } from "react"
 import NavBar from "./sections/NavBar"
+import Hero from "./components/home/Hero"
 function App(){
   return(
-<div className='text-center top-0 p-0 m-0'>
+< >
 <NavBar/>
-
-</div>
+<main>
+  <Hero/>
+</main>
+</>
   )
 }
 export default App
