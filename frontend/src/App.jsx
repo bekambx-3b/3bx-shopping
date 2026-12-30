@@ -1,6 +1,7 @@
-import { useState } from "react"
+// import { useState } from "react"
 import NavBar from "./sections/NavBar"
 import Hero from "./components/home/Hero"
+import Footer from "./sections/Footer"
 function App(){
   return(
 < >
@@ -8,6 +9,7 @@ function App(){
 <main>
   <Hero/>
 </main>
+<Footer/>
 </>
   )
 }
