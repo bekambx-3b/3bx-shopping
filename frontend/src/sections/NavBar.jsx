@@ -92,8 +92,8 @@ function SearchForm({ isDark, category, setCategory, mobile = false }) {
 }
 
 // MAIN NAVBAR COMPONENT
-function NavBar() {
-  const [isDark, setIsDark] = useState(false);
+function NavBar({ isDark, toggleTheme }) {
+
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [category, setCategory] = useState("all");
 
@@ -130,7 +130,7 @@ function NavBar() {
         <div className="hidden shrink-0 items-center gap-3 md:flex">
 
           <button
-            onClick={() => setIsDark(!isDark)}
+           onClick={toggleTheme}
             aria-label="Toggle theme"
             className={`rounded-lg p-2 transition ${
               isDark ? "hover:bg-slate-700" : "hover:bg-slate-100"

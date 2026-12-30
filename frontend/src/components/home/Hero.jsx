@@ -1,3 +1,4 @@
+
 import { ArrowRight, Store, ShoppingBag, Truck } from "lucide-react";
 
 function Hero() {
@@ -25,6 +26,7 @@ function Hero() {
             Explore products from different suppliers, discover great deals,
             and enjoy a smarter shopping experience with 3Bx Shopping.
           </p>
+
 
           {/* ACTION BUTTONS */}
           <div className="mt-8 flex flex-col justify-center gap-4 sm:flex-row md:justify-start">
@@ -103,7 +105,7 @@ function Hero() {
 
               <div className="rounded-2xl bg-blue-50 p-4 dark:bg-slate-700">
                 <div className="flex h-28 items-center justify-center rounded-xl bg-white text-5xl dark:bg-slate-600">
-                  👟
+              <img src="/Interface_image/shoeses.webp" alt="" />
                 </div>
                 <p className="mt-3 font-bold text-slate-800 dark:text-white">
                   Shoes
@@ -115,7 +117,7 @@ function Hero() {
 
               <div className="rounded-2xl bg-yellow-50 p-4 dark:bg-slate-700">
                 <div className="flex h-28 items-center justify-center rounded-xl bg-white text-5xl dark:bg-slate-600">
-                  👕
+                <img src="/Interface_image/fashion2.jfif"/>
                 </div>
                 <p className="mt-3 font-bold text-slate-800 dark:text-white">
                   Fashion
@@ -127,7 +129,7 @@ function Hero() {
 
               <div className="rounded-2xl bg-yellow-50 p-4 dark:bg-slate-700">
                 <div className="flex h-28 items-center justify-center rounded-xl bg-white text-5xl dark:bg-slate-600">
-                  🧴
+                  <img src="/Interface_image/cosmetics.jpg" alt="" />
                 </div>
                 <p className="mt-3 font-bold text-slate-800 dark:text-white">
                   Cosmetics
@@ -139,7 +141,7 @@ function Hero() {
 
               <div className="rounded-2xl bg-blue-50 p-4 dark:bg-slate-700">
                 <div className="flex h-28 items-center justify-center rounded-xl bg-white text-5xl dark:bg-slate-600">
-                  🎒
+                <img src='/Interface_image/accessories.jfif'/>
                 </div>
                 <p className="mt-3 font-bold text-slate-800 dark:text-white">
                   Accessories
