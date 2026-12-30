@@ -1,5 +1,7 @@
 
 import { useState } from "react";
+import { Link } from "react-router-dom";
+
 import {
   ShoppingCart,
   Search,
@@ -19,7 +21,6 @@ const categories = [
   { value: "materials", label: "Materials" },
 ];
 
-// CATEGORY SELECT COMPONENT
 function CategorySelect({ isDark, category, setCategory, mobile = false }) {
   return (
     <select
@@ -36,11 +37,7 @@ function CategorySelect({ isDark, category, setCategory, mobile = false }) {
       `}
     >
       {categories.map((item) => (
-        <option
-          key={item.value}
-          value={item.value}
-          className="bg-white text-slate-900"
-        >
+        <option key={item.value} value={item.value}>
           {item.label}
         </option>
       ))}
@@ -48,7 +45,6 @@ function CategorySelect({ isDark, category, setCategory, mobile = false }) {
   );
 }
 
-// SEARCH FORM COMPONENT
 function SearchForm({ isDark, category, setCategory, mobile = false }) {
   return (
     <form
@@ -91,11 +87,11 @@ function SearchForm({ isDark, category, setCategory, mobile = false }) {
   );
 }
 
-// MAIN NAVBAR COMPONENT
 function NavBar({ isDark, toggleTheme }) {
-
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [category, setCategory] = useState("all");
+
+  const closeMenu = () => setIsMenuOpen(false);
 
   return (
     <header
@@ -109,13 +105,17 @@ function NavBar({ isDark, toggleTheme }) {
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-3 py-3 sm:gap-4 sm:px-4 lg:px-8">
 
         {/* BRAND */}
-        <a href="/" className="flex shrink-0 items-center">
+        <Link
+          to="/"
+          onClick={closeMenu}
+          className="flex shrink-0 items-center"
+        >
           <img
             src="/brandImage/3Bx-shopping_Logo.png"
             alt="3Bx Shopping"
             className="h-10 w-auto object-contain sm:h-14"
           />
-        </a>
+        </Link>
 
         {/* DESKTOP SEARCH */}
         <div className="hidden min-w-0 flex-1 justify-center md:flex">
@@ -130,7 +130,7 @@ function NavBar({ isDark, toggleTheme }) {
         <div className="hidden shrink-0 items-center gap-3 md:flex">
 
           <button
-           onClick={toggleTheme}
+            onClick={toggleTheme}
             aria-label="Toggle theme"
             className={`rounded-lg p-2 transition ${
               isDark ? "hover:bg-slate-700" : "hover:bg-slate-100"
@@ -139,8 +139,8 @@ function NavBar({ isDark, toggleTheme }) {
             {isDark ? <Sun size={21} /> : <Moon size={21} />}
           </button>
 
-          <a
-            href="/cart"
+          <Link
+            to="/cart"
             aria-label="Shopping cart"
             className={`relative rounded-lg p-2 transition ${
               isDark ? "hover:bg-slate-700" : "hover:bg-slate-100"
@@ -150,28 +150,28 @@ function NavBar({ isDark, toggleTheme }) {
             <span className="absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-orange-500 px-1 text-xs font-bold text-white">
               0
             </span>
-          </a>
+          </Link>
 
-          <a
-            href="/login"
+          <Link
+            to="/login"
             className="rounded-lg bg-green-700 px-4 py-2 text-sm font-semibold text-white transition hover:bg-green-600"
           >
             Login
-          </a>
+          </Link>
 
-          <a
-            href="/signup"
+          <Link
+            to="/signup"
             className="rounded-lg bg-yellow-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-yellow-700"
           >
             Sign Up
-          </a>
+          </Link>
         </div>
 
         {/* MOBILE ACTIONS */}
         <div className="flex shrink-0 items-center gap-1 md:hidden">
 
-          <a
-            href="/cart"
+          <Link
+            to="/cart"
             aria-label="Shopping cart"
             className="relative rounded-lg p-2"
           >
@@ -179,10 +179,10 @@ function NavBar({ isDark, toggleTheme }) {
             <span className="absolute right-0 top-0 flex h-4 min-w-4 items-center justify-center rounded-full bg-orange-500 px-1 text-[10px] text-white">
               0
             </span>
-          </a>
+          </Link>
 
           <button
-            onClick={() => setIsDark(!isDark)}
+            onClick={toggleTheme}
             aria-label="Toggle theme"
             className="rounded-lg p-2"
           >
@@ -190,7 +190,7 @@ function NavBar({ isDark, toggleTheme }) {
           </button>
 
           <button
-            onClick={() => setIsMenuOpen(!isMenuOpen)}
+            onClick={() => setIsMenuOpen((prev) => !prev)}
             aria-label={isMenuOpen ? "Close menu" : "Open menu"}
             aria-expanded={isMenuOpen}
             className="rounded-lg p-2"
@@ -206,7 +206,7 @@ function NavBar({ isDark, toggleTheme }) {
           isDark={isDark}
           category={category}
           setCategory={setCategory}
-          mobile={true}
+          mobile
         />
       </div>
 
@@ -218,20 +218,24 @@ function NavBar({ isDark, toggleTheme }) {
           }`}
         >
           <div className="flex flex-col gap-3">
-            <a
-              href="/login"
+
+            <Link
+              to="/login"
+              onClick={closeMenu}
               className="flex items-center gap-2 rounded-lg p-3 transition hover:bg-slate-500/10"
             >
               <User size={19} />
               Login
-            </a>
+            </Link>
 
-            <a
-              href="/signup"
+            <Link
+              to="/signup"
+              onClick={closeMenu}
               className="rounded-lg bg-yellow-600 px-4 py-3 text-center font-semibold text-white transition hover:bg-yellow-700"
             >
               Create Account
-            </a>
+            </Link>
+
           </div>
         </div>
       )}
