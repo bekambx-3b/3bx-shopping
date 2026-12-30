@@ -10,8 +10,8 @@ import NavBar from "./sections/NavBar";
 import Hero from "./components/home/Hero";
 import Footer from "./sections/Footer";
 
-import Login from "./pages/Login";
-import Signup from "./pages/Signup";
+import Login from "../src/layouts/login/Login";
+import Signup from "../src/layouts/signup/SignUp";
 
 function App() {
   const [isDark, setIsDark] = useState(() => {
