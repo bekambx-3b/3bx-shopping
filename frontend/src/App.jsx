@@ -1,18 +1,14 @@
 
 import { useEffect, useState } from "react";
-import {
-  BrowserRouter,
-  Routes,
-  Route,
-} from "react-router-dom";
-
+import {BrowserRouter,Routes,Route,} from "react-router-dom";
+import Products from "./pages/Products";
 import NavBar from "./sections/NavBar";
 import Hero from "./components/home/Hero";
 import Footer from "./sections/Footer";
 
 import Login from "../src/layouts/login/Login";
 import Signup from "../src/layouts/signup/SignUp";
-
+import InfoPage from "../src/pages/Infopage";
 function App() {
   const [isDark, setIsDark] = useState(() => {
     return localStorage.getItem("theme") === "dark";
@@ -41,7 +37,15 @@ function App() {
             <Route path="/" element={<Hero />} />
             <Route path="/login" element={<Login />} />
             <Route path="/signup" element={<Signup />} />
-
+            <Route path="/categories" element={<InfoPage />} />
+            <Route path="/stores" element={<InfoPage />} />
+            <Route path="/offers" element={<InfoPage />} />
+            <Route path="/contact" element={<InfoPage />} />
+            <Route path="/help" element={<InfoPage />} />
+            <Route path="/shipping" element={<InfoPage />} />
+            <Route path="/returns" element={<InfoPage />} />
+            <Route path="/privacy" element={<InfoPage />} />
+            <Route path="/products" element={<Products />} />
             <Route
               path="*"
               element={

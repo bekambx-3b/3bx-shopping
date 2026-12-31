@@ -7,10 +7,10 @@ import {
 
 import {
   FaFacebookF,
-  FaInstagram,
-  FaYoutube,
   FaTelegramPlane,
 } from "react-icons/fa";
+
+import { Link } from "react-router-dom";
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
@@ -22,19 +22,9 @@ const Footer = () => {
       link: "https://www.facebook.com/",
     },
     {
-      name: "Instagram",
-      icon: <FaInstagram />,
-      link: "https://www.instagram.com/",
-    },
-    {
       name: "Telegram",
       icon: <FaTelegramPlane />,
       link: "https://t.me/bekam_solution",
-    },
-    {
-      name: "YouTube",
-      icon: <FaYoutube />,
-      link: "https://www.youtube.com/",
     },
   ];
 
@@ -58,25 +48,28 @@ const Footer = () => {
     <footer className="bg-slate-900 text-slate-300">
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
 
-        {/* Main Footer Content */}
+        {/* MAIN FOOTER CONTENT */}
         <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4">
 
-          {/* Brand Section */}
+          {/* BRAND SECTION */}
           <div>
-            <a href="/" className="mb-5 inline-flex items-center gap-3">
+            <Link
+              to="/"
+              className="mb-5 inline-flex items-center gap-3"
+            >
               <ShoppingBag className="h-8 w-8 text-yellow-500" />
 
               <span className="text-2xl font-bold text-white">
                 3Bx <span className="text-yellow-500">Shopping</span>
               </span>
-            </a>
+            </Link>
 
             <p className="mb-5 max-w-xs text-sm leading-7 text-slate-400">
               Discover products, connect with trusted sellers, and enjoy a
               convenient shopping experience with 3Bx Shopping.
             </p>
 
-            {/* Social Media */}
+            {/* SOCIAL MEDIA */}
             <div className="flex items-center gap-3">
               {socialLinks.map((social) => (
                 <a
@@ -93,7 +86,7 @@ const Footer = () => {
             </div>
           </div>
 
-          {/* Quick Links */}
+          {/* QUICK LINKS */}
           <div>
             <h3 className="mb-5 text-lg font-semibold text-white">
               Quick Links
@@ -102,18 +95,18 @@ const Footer = () => {
             <ul className="space-y-3">
               {quickLinks.map((item) => (
                 <li key={item.name}>
-                  <a
-                    href={item.link}
+                  <Link
+                    to={item.link}
                     className="text-sm transition hover:text-yellow-500"
                   >
                     {item.name}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>
           </div>
 
-          {/* Customer Support */}
+          {/* CUSTOMER SUPPORT */}
           <div>
             <h3 className="mb-5 text-lg font-semibold text-white">
               Customer Support
@@ -122,18 +115,18 @@ const Footer = () => {
             <ul className="space-y-3">
               {supportLinks.map((item) => (
                 <li key={item.name}>
-                  <a
-                    href={item.link}
+                  <Link
+                    to={item.link}
                     className="text-sm transition hover:text-yellow-500"
                   >
                     {item.name}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>
           </div>
 
-          {/* Supplier Section */}
+          {/* SUPPLIER SECTION */}
           <div>
             <h3 className="mb-5 text-lg font-semibold text-white">
               Become a Supplier
@@ -144,13 +137,13 @@ const Footer = () => {
               through 3Bx Shopping.
             </p>
 
-            <a
-              href="/signup?role=supplier"
+            <Link
+              to="/signup?role=supplier"
               className="inline-flex items-center gap-2 rounded-lg bg-yellow-500 px-4 py-3 text-sm font-semibold text-slate-900 transition hover:bg-yellow-400"
             >
               Start Selling
               <ArrowRight size={17} />
-            </a>
+            </Link>
 
             <div className="mt-6 space-y-3 text-sm text-slate-400">
               <p className="flex items-center gap-2">
@@ -164,13 +157,15 @@ const Footer = () => {
               </p>
             </div>
           </div>
+
         </div>
 
-        {/* Divider */}
+        {/* DIVIDER */}
         <div className="my-10 border-t border-slate-700" />
 
-        {/* Bottom Footer */}
+        {/* BOTTOM FOOTER */}
         <div className="flex flex-col items-center justify-between gap-4 text-center sm:flex-row sm:text-left">
+
           <p className="text-sm text-slate-400">
             © {currentYear} 3Bx Shopping. All rights reserved.
           </p>
@@ -181,7 +176,9 @@ const Footer = () => {
               3Bx
             </span>
           </p>
+
         </div>
+
       </div>
     </footer>
   );
