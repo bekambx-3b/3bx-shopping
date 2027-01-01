@@ -148,7 +148,7 @@ const Footer = () => {
             <div className="mt-6 space-y-3 text-sm text-slate-400">
               <p className="flex items-center gap-2">
                 <MapPin size={17} className="text-yellow-500" />
-                Ethiopia
+                Hossana, Ethiopia
               </p>
 
               <p className="flex items-center gap-2">
