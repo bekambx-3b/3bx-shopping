@@ -226,7 +226,7 @@ function InfoPage() {
           {/* PAGE CONTENT */}
           <div className="mt-9 space-y-5">
 
-            {page.sections.map((section, index) => (
+            {page.sections.map((section) => (
               <div
                 key={section.title}
                 className="rounded-xl border border-slate-200 p-5 dark:border-slate-700"
